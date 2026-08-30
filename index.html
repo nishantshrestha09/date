@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a question for you 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6F8;
+    --card:#FFFDFD;
+    --plum:#5A1F4A;
+    --pink:#FF6FA5;
+    --pink-deep:#F04C87;
+    --blush:#FFD3E2;
+    --lavender:#C9A9E9;
+    --gold:#FFC94D;
+    --line:#FBDCE7;
+    --shadow: 0 24px 70px -22px rgba(240,76,135,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 8%, #FFE1EC 0%, transparent 42%),
+      radial-gradient(circle at 90% 15%, #F3E3FF 0%, transparent 45%),
+      radial-gradient(circle at 80% 95%, #FFEAC2 0%, transparent 45%),
+      var(--cream);
+    font-family:'Nunito', sans-serif;
+    color:var(--plum);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+  }
+
+  .heart-field{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .drift{
+    position:absolute;
+    bottom:-10%;
+    opacity:0.4;
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0deg) scale(1);opacity:0;}
+    10%{opacity:0.45;}
+    90%{opacity:0.3;}
+    100%{transform:translateY(-115vh) rotate(30deg) scale(1.1);opacity:0;}
+  }
+  @keyframes sparkle{
+    0%,100%{opacity:0.2; transform:scale(0.8);}
+    50%{opacity:1; transform:scale(1.15);}
+  }
+  .sparkle{
+    position:absolute;
+    animation:sparkle 2.4s ease-in-out infinite;
+    pointer-events:none;
+  }
+
+  .stage{
+    position:relative;
+    z-index:1;
+    width:min(92vw, 470px);
+    margin:36px auto;
+  }
+
+  .step-track{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:20px;
+  }
+  .step-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--line);
+    transition:all .4s ease;
+  }
+  .step-dot.active{background:var(--pink); width:24px;border-radius:6px;}
+  .step-dot.done{background:var(--gold);}
+
+  .card{
+    background:var(--card);
+    border-radius:32px;
+    padding:42px 32px;
+    box-shadow:var(--shadow);
+    border:1.5px solid var(--line);
+    text-align:center;
+    position:relative;
+    min-height:400px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:visible;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:-1.5px;
+    border-radius:32px;
+    padding:1.5px;
+    background:linear-gradient(135deg, var(--pink), var(--lavender), var(--gold));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:0.55;
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--pink-deep);
+    font-weight:800;
+    margin-bottom:10px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(28px,6.4vw,40px);
+    line-height:1.14;
+    margin:0 0 8px;
+  }
+  h1 em{
+    font-family:'Caveat', cursive;
+    font-style:normal;
+    font-weight:700;
+    color:var(--pink-deep);
+    font-size:1.25em;
+    padding:0 2px;
+  }
+  p.sub{
+    font-size:15px;
+    color:#9c6b8b;
+    margin:0 0 22px;
+    line-height:1.55;
+  }
+
+  /* ---- puppy illustration ---- */
+  .pup-wrap{
+    width:118px;
+    height:118px;
+    margin-bottom:6px;
+    animation:bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-6px) rotate(2deg);}
+  }
+  .speech{
+    font-family:'Caveat', cursive;
+    font-size:20px;
+    font-weight:700;
+    color:var(--pink-deep);
+    background:var(--blush);
+    padding:6px 16px;
+    border-radius:16px;
+    display:inline-block;
+    margin-bottom:14px;
+    transform:rotate(-2deg);
+    min-height:20px;
+  }
+
+  /* screen 1: the ask */
+  .btn-row{
+    position:relative;
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    align-items:center;
+    height:64px;
+    width:100%;
+  }
+  .btn{
+    font-family:'Nunito', sans-serif;
+    font-weight:800;
+    font-size:16px;
+    padding:16px 32px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-yes{
+    background:linear-gradient(135deg, var(--pink), var(--pink-deep));
+    color:white;
+    box-shadow:0 12px 28px -8px rgba(240,76,135,0.6);
+  }
+  .btn-yes:hover{transform:translateY(-2px) scale(1.04);}
+  .btn-no{
+    background:#fff;
+    color:#c48fae;
+    border:1.5px solid var(--line);
+    position:relative;
+    transition:transform .12s ease;
+  }
+  #yesSize{
+    display:inline-block;
+    transition:transform .25s ease;
+  }
+
+  .no-caption{
+    margin-top:16px;
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:19px;
+    color:#c07d9f;
+    min-height:22px;
+  }
+
+  /* screen 2 + 3 fields */
+  .field{
+    width:100%;
+    text-align:left;
+    margin-bottom:18px;
+  }
+  .field label{
+    display:block;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#c48fae;
+    font-weight:800;
+    margin-bottom:8px;
+  }
+  input[type="date"], input[type="time"]{
+    width:100%;
+    padding:13px 16px;
+    border-radius:14px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    font-family:'Nunito', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--plum);
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  input[type="date"]:focus, input[type="time"]:focus{
+    border-color:var(--pink);
+  }
+
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    width:100%;
+  }
+  .chip{
+    padding:11px 18px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    color:var(--plum);
+    transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--pink);}
+  .chip.selected{
+    background:linear-gradient(135deg, var(--pink), var(--pink-deep));
+    border-color:var(--pink-deep);
+    color:white;
+  }
+  .chip.selected-multi{
+    background:linear-gradient(135deg, var(--gold), #F0A93B);
+    border-color:#F0A93B;
+    color:white;
+  }
+
+  .primary-btn{
+    margin-top:26px;
+    width:100%;
+    padding:16px;
+    border-radius:16px;
+    border:none;
+    background:var(--plum);
+    color:white;
+    font-family:'Nunito', sans-serif;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .primary-btn:hover{transform:translateY(-2px); background:#7a2b64;}
+  .primary-btn:disabled{
+    background:#f3dbe6;
+    color:#d3a8c0;
+    cursor:not-allowed;
+    transform:none;
+  }
+
+  .summary{
+    width:100%;
+    text-align:left;
+    background:var(--blush);
+    border-radius:18px;
+    padding:18px 20px;
+    margin:18px 0 4px;
+    font-size:14px;
+    line-height:2;
+    color:#7a2b64;
+  }
+  .summary b{color:var(--pink-deep);}
+
+  .badge-heart{
+    font-size:42px;
+    margin-bottom:6px;
+  }
+
+  .hidden{display:none !important;}
+
+  /* confetti */
+  .confetti-piece{
+    position:fixed;
+    top:-5%;
+    z-index:5;
+    pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); opacity:0.9; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .drift, .sparkle, .pup-wrap{animation:none;}
+    .btn, .primary-btn, .chip{transition:none;}
+  }
+
+  footer.note{
+    text-align:center;
+    margin-top:14px;
+    font-family:'Caveat', cursive;
+    font-size:17px;
+    font-weight:700;
+    color:#d09bb8;
+  }
+</style>
+</head>
+<body>
+
+<div class="heart-field" id="heartField"></div>
+
+<div class="stage">
+
+  <div class="step-track">
+    <div class="step-dot active" data-step="0"></div>
+    <div class="step-dot" data-step="1"></div>
+    <div class="step-dot" data-step="2"></div>
+  </div>
+
+  <!-- SCREEN 1: THE ASK -->
+  <div class="card" id="screen-ask">
+    <div class="eyebrow">a small, important question</div>
+
+    <div class="pup-wrap" id="pupWrap">
+      <svg viewBox="0 0 140 140" width="100%" height="100%">
+        <ellipse cx="70" cy="118" rx="38" ry="8" fill="#F3D9E6"/>
+        <!-- ears -->
+        <path id="earL" d="M40 55 C18 45, 15 78, 38 88 C45 75, 44 62, 40 55 Z" fill="#E9A2C0"/>
+        <path id="earR" d="M100 55 C122 45, 125 78, 102 88 C95 75, 96 62, 100 55 Z" fill="#E9A2C0"/>
+        <!-- head -->
+        <ellipse cx="70" cy="78" rx="42" ry="36" fill="#FBE3EC"/>
+        <!-- muzzle -->
+        <ellipse cx="70" cy="94" rx="20" ry="14" fill="#FFFdfd"/>
+        <ellipse cx="70" cy="96" rx="6" ry="4.5" fill="#5A1F4A"/>
+        <path d="M70 100 Q70 106 63 106" stroke="#5A1F4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M70 100 Q70 106 77 106" stroke="#5A1F4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <!-- eyes (big pleading) -->
+        <ellipse id="eyeL" cx="55" cy="76" rx="9" ry="11" fill="#4A1B3D"/>
+        <ellipse id="eyeR" cx="85" cy="76" rx="9" ry="11" fill="#4A1B3D"/>
+        <circle cx="58" cy="72" r="2.6" fill="white"/>
+        <circle cx="88" cy="72" r="2.6" fill="white"/>
+        <!-- blush -->
+        <ellipse cx="46" cy="88" rx="7" ry="4.5" fill="#FF9DBE" opacity="0.6"/>
+        <ellipse cx="94" cy="88" rx="7" ry="4.5" fill="#FF9DBE" opacity="0.6"/>
+        <!-- brows for extra pleading -->
+        <path d="M46 62 Q55 58 63 63" stroke="#C48FAE" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M94 62 Q85 58 77 63" stroke="#C48FAE" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="speech" id="pupSpeech">psst... say yes?</div>
+
+    <h1>Will you go on a <em>date</em> with me?</h1>
+    <p class="sub">Take all the time you need. One of these buttons is a little more cooperative than the other.</p>
+
+    <div class="btn-row" id="btnRow">
+      <button class="btn btn-yes" id="yesBtn"><span id="yesSize">Yes, let's do it 💕</span></button>
+      <button class="btn btn-no" id="noBtn">No</button>
+    </div>
+    <div class="no-caption" id="noCaption"></div>
+  </div>
+
+  <!-- SCREEN 2: FIX THE DATE -->
+  <div class="card hidden" id="screen-date">
+    <div class="eyebrow">step two</div>
+    <h1>Let's fix it, <em>then</em>.</h1>
+    <p class="sub">Pick a day and time that works for you — I'll build my whole week around it.</p>
+
+    <div class="field">
+      <label for="dateInput">Day</label>
+      <input type="date" id="dateInput">
+    </div>
+    <div class="field">
+      <label for="timeInput">Time</label>
+      <input type="time" id="timeInput" value="19:00">
+    </div>
+    <div class="field">
+      <label>Vibe</label>
+      <div class="chip-row" id="vibeChips">
+        <div class="chip" data-value="Coffee & a walk">Coffee &amp; a walk</div>
+        <div class="chip" data-value="Dinner">Dinner</div>
+        <div class="chip" data-value="Something fun / active">Something fun</div>
+        <div class="chip" data-value="Surprise me">Surprise me</div>
+      </div>
+    </div>
+
+    <button class="primary-btn" id="dateNextBtn" disabled>Confirm the date 💌</button>
+  </div>
+
+  <!-- SCREEN 3: FOOD -->
+  <div class="card hidden" id="screen-food">
+    <div class="eyebrow">step three</div>
+    <h1>What are you <em>craving</em>?</h1>
+    <p class="sub">Pick as many as you like — I'll find the spot.</p>
+
+    <div class="chip-row" id="foodChips">
+      <div class="chip" data-value="Italian">Italian</div>
+      <div class="chip" data-value="Sushi">Sushi</div>
+      <div class="chip" data-value="Local / traditional">Local &amp; traditional</div>
+      <div class="chip" data-value="Street food">Street food</div>
+      <div class="chip" data-value="Something sweet">Something sweet</div>
+      <div class="chip" data-value="Surprise me">Surprise me</div>
+    </div>
+
+    <button class="primary-btn" id="foodNextBtn" disabled>That's the one 🍰</button>
+  </div>
+
+  <!-- SCREEN 4: SUMMARY -->
+  <div class="card hidden" id="screen-summary">
+    <div class="badge-heart">💌</div>
+    <h1>It's a <em>date.</em></h1>
+    <p class="sub">Here's everything, in one lovely place.</p>
+    <div class="summary" id="summaryBox"></div>
+  </div>
+
+  <footer class="note" id="footNote">made with a little nervousness and a lot of heart</footer>
+</div>
+
+<script>
+  // ambient floating hearts + sparkles
+  const field = document.getElementById('heartField');
+  const heartChars = ['♥','♡'];
+  for(let i=0;i<16;i++){
+    const el = document.createElement('div');
+    el.className = 'drift';
+    el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (14 + Math.random()*22) + 'px';
+    el.style.color = Math.random()>0.5 ? '#FF9DBE' : '#D9B8F0';
+    el.style.animationDuration = (10 + Math.random()*14) + 's';
+    el.style.animationDelay = (Math.random()*10) + 's';
+    field.appendChild(el);
+  }
+  for(let i=0;i<10;i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = '✦';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.fontSize = (8 + Math.random()*10) + 'px';
+    s.style.color = '#FFD57A';
+    s.style.animationDelay = (Math.random()*3) + 's';
+    field.appendChild(s);
+  }
+
+  const steps = ['screen-ask','screen-date','screen-food','screen-summary'];
+  const dots = document.querySelectorAll('.step-dot');
+
+  function goTo(index){
+    steps.forEach((id,i)=>{
+      document.getElementById(id).classList.toggle('hidden', i!==index);
+    });
+    dots.forEach((d,i)=>{
+      d.classList.remove('active','done');
+      if(i < Math.min(index,2)) d.classList.add('done');
+      if(i === Math.min(index,2)) d.classList.add('active');
+    });
+    document.getElementById('footNote').classList.toggle('hidden', index>0);
+  }
+
+  // ---- Screen 1: the dodge + the puppy's commentary ----
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const yesSize = document.getElementById('yesSize');
+  const btnRow = document.getElementById('btnRow');
+  const noCaption = document.getElementById('noCaption');
+  const pupSpeech = document.getElementById('pupSpeech');
+  const pupWrap = document.getElementById('pupWrap');
+
+  const captions = [
+    "nice try 😏",
+    "almost had it!",
+    "it's shy around 'no'",
+    "come on, yes is right there",
+    "even the dog is judging you",
+    "ok now it's just showing off"
+  ];
+  const pupLines = [
+    "wait, really?",
+    "hey now.",
+    "*intense puppy eyes*",
+    "I will also be sad",
+    "sir. ma'am. please.",
+    "🥺🥺🥺"
+  ];
+
+  let dodgeCount = 0;
+  let noFixed = false;
+
+  function dodgeNo(){
+    if(noFixed) return;
+    dodgeCount++;
+    const rowRect = btnRow.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const x = (Math.random()*2 - 1) * (rowRect.width/2 - btnRect.width/2 - 4);
+    const y = (Math.random()*2 - 1) * 45;
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = `calc(50% + ${x}px - ${btnRect.width/2}px)`;
+    noBtn.style.top = `calc(50% + ${y}px)`;
+    noBtn.style.transform = `rotate(${(Math.random()*16-8).toFixed(1)}deg)`;
+
+    yesBtn.style.transform = `scale(${Math.min(1 + dodgeCount*0.06, 1.6)})`;
+
+    noCaption.textContent = captions[Math.min(dodgeCount-1, captions.length-1)];
+    pupSpeech.textContent = pupLines[Math.min(dodgeCount-1, pupLines.length-1)];
+    pupWrap.style.transform = `rotate(${(Math.random()*10-5).toFixed(1)}deg)`;
+
+    if(dodgeCount > 8){
+      noFixed = true;
+      noCaption.textContent = "fine, you can click it";
+      pupSpeech.textContent = "wow, mercy. respect.";
+    }
+  }
+
+  noBtn.addEventListener('mouseenter', dodgeNo);
+  noBtn.addEventListener('touchstart', function(e){
+    e.preventDefault();
+    dodgeNo();
+  }, {passive:false});
+  noBtn.addEventListener('click', function(){
+    if(noFixed){
+      noCaption.textContent = "okay :) — maybe another time.";
+      pupSpeech.textContent = "we tried our best.";
+    } else {
+      dodgeNo();
+    }
+  });
+
+  function burstConfetti(){
+    const colors = ['#FF6FA5','#F04C87','#C9A9E9','#FFC94D','#FF9DBE'];
+    for(let i=0;i<40;i++){
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.textContent = ['♥','✦','●'][Math.floor(Math.random()*3)];
+      p.style.left = Math.random()*100 + 'vw';
+      p.style.color = colors[Math.floor(Math.random()*colors.length)];
+      p.style.fontSize = (10 + Math.random()*14) + 'px';
+      p.style.animationDuration = (2 + Math.random()*1.6) + 's';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(), 3800);
+    }
+  }
+
+  yesBtn.addEventListener('click', ()=>{
+    burstConfetti();
+    pupSpeech.textContent = "best decision ever!!";
+    setTimeout(()=>{
+      goTo(1);
+      const d = document.getElementById('dateInput');
+      const today = new Date();
+      today.setDate(today.getDate()+1);
+      d.min = today.toISOString().split('T')[0];
+    }, 550);
+  });
+
+  // ---- Screen 2: date fixing ----
+  let chosenVibe = null;
+  document.querySelectorAll('#vibeChips .chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('#vibeChips .chip').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      chosenVibe = chip.dataset.value;
+      checkDateReady();
+    });
+  });
+  const dateInput = document.getElementById('dateInput');
+  const timeInput = document.getElementById('timeInput');
+  const dateNextBtn = document.getElementById('dateNextBtn');
+  function checkDateReady(){
+    dateNextBtn.disabled = !(dateInput.value && timeInput.value && chosenVibe);
+  }
+  dateInput.addEventListener('change', checkDateReady);
+  timeInput.addEventListener('change', checkDateReady);
+
+  dateNextBtn.addEventListener('click', ()=>{
+    goTo(2);
+  });
+
+  // ---- Screen 3: food ----
+  let chosenFood = [];
+  document.querySelectorAll('#foodChips .chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      chip.classList.toggle('selected-multi');
+      const v = chip.dataset.value;
+      if(chosenFood.includes(v)){
+        chosenFood = chosenFood.filter(x=>x!==v);
+      } else {
+        chosenFood.push(v);
+      }
+      document.getElementById('foodNextBtn').disabled = chosenFood.length===0;
+    });
+  });
+
+  document.getElementById('foodNextBtn').addEventListener('click', ()=>{
+    const dateVal = dateInput.value;
+    const prettyDate = dateVal ? new Date(dateVal + 'T00:00:00').toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'}) : '—';
+    const box = document.getElementById('summaryBox');
+    box.innerHTML = `
+      <div><b>When:</b> ${prettyDate} at ${timeInput.value}</div>
+      <div><b>Vibe:</b> ${chosenVibe}</div>
+      <div><b>Food:</b> ${chosenFood.join(', ')}</div>
+    `;
+    goTo(3);
+  });
+
+  goTo(0);
+</script>
+
+</body>
+</html>
